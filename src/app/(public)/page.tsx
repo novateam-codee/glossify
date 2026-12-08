@@ -29,7 +29,7 @@ export default async function HomePage() {
     getCategories("detailing"),
     getGallery(),
   ]);
-  const real = gallery.items.find((g) => g.beforeUrl && g.afterUrl);
+  const real = gallery.items.find((g) => !g.isDemo && g.beforeUrl && g.afterUrl);
   const baImages = real
     ? [
         { src: real.beforeUrl as string, label: "Əvvəl" },
