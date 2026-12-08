@@ -5,20 +5,27 @@ import { t } from "@/lib/i18n";
 import { Logo } from "@/components/ui/Logo";
 import { Container } from "@/components/ui/layout";
 
-const pages = [
-  { href: "/services", label: t.nav.services },
-  { href: "/queue", label: t.nav.queue },
-  { href: "/booking", label: t.nav.booking },
+const navigation = [
+  { href: "/", label: "Ana səhifə" },
   { href: "/configurator", label: t.nav.configurator },
-  { href: "/credit", label: t.nav.credit },
-  { href: "/login", label: t.nav.login },
-  { href: "/branches", label: t.nav.branches },
+  { href: "/queue", label: t.nav.queue },
   { href: "/gallery", label: t.nav.gallery },
   { href: "/reviews", label: t.nav.reviews },
   { href: "/about", label: t.nav.about },
-  { href: "/faq", label: t.nav.faq },
   { href: "/contact", label: t.nav.contact },
 ];
+
+const services = [
+  { href: "/services/car-wash", label: "Yuma paketləri" },
+  { href: "/services/detailing", label: "Detailing" },
+  { href: "/booking", label: "Rezervasiya" },
+  { href: "/booking/manage", label: "Rezervasiyam" },
+  { href: "/credit", label: "Hissə-hissə ödəniş" },
+  { href: "/faq", label: t.nav.faq },
+];
+
+const linkClass = "text-fg/85 hover:text-gold";
+const heading = "mb-4 text-sm font-semibold text-fg";
 
 export function Footer() {
   const { contact } = siteConfig;
@@ -31,18 +38,18 @@ export function Footer() {
 
   return (
     <footer className="border-t border-line bg-charcoal">
-      <Container className="grid gap-10 py-14 md:grid-cols-3">
+      <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Logo />
           <p className="mt-5 max-w-xs text-sm text-muted">{t.footer.about}</p>
           <p className="mt-3 text-sm text-gold">{t.common.open24}</p>
         </div>
         <div>
-          <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-gold">{t.footer.links}</h3>
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
-            {pages.map((p) => (
+          <h3 className={heading}>Naviqasiya</h3>
+          <ul className="space-y-2.5 text-sm">
+            {navigation.map((p) => (
               <li key={p.href}>
-                <Link href={p.href} className="text-fg/85 hover:text-gold">
+                <Link href={p.href} className={linkClass}>
                   {p.label}
                 </Link>
               </li>
@@ -50,22 +57,34 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-gold">{t.footer.contact}</h3>
+          <h3 className={heading}>Xidmətlər</h3>
+          <ul className="space-y-2.5 text-sm">
+            {services.map((p) => (
+              <li key={p.href}>
+                <Link href={p.href} className={linkClass}>
+                  {p.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 className={heading}>Sumqayıt studiyaları</h3>
           <ul className="space-y-3 text-sm text-fg/85">
             <li className="flex items-center gap-2">
-              <Phone size={16} className="text-gold" aria-hidden />
+              <Phone size={16} className="shrink-0 text-gold" aria-hidden />
               <a href={contact.phoneHref} className="hover:text-gold">
                 {contact.phone}
               </a>
             </li>
             <li className="flex items-center gap-2">
-              <Mail size={16} className="text-gold" aria-hidden />
+              <Mail size={16} className="shrink-0 text-gold" aria-hidden />
               <a href={`mailto:${contact.email}`} className="hover:text-gold">
                 {contact.email}
               </a>
             </li>
             <li className="flex items-center gap-2">
-              <MapPin size={16} className="text-gold" aria-hidden />
+              <MapPin size={16} className="shrink-0 text-gold" aria-hidden />
               {siteConfig.city}, {siteConfig.country}
             </li>
           </ul>
