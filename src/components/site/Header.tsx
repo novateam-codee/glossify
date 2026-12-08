@@ -3,7 +3,7 @@
 import { Menu, User, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LinkButton } from "@/components/ui/Button";
 import { Container } from "@/components/ui/layout";
 import { Logo } from "@/components/ui/Logo";
@@ -35,6 +35,8 @@ const all = [...main, ...extra];
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [menuTop, setMenuTop] = useState(64);
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -43,10 +45,17 @@ export function Header() {
     };
   }, [open]);
 
+  const toggle = () => {
+    // The menu is a sibling of the header (a backdrop-blur parent would trap `fixed`), so place it under the header.
+    if (!open && headerRef.current) setMenuTop(Math.max(0, headerRef.current.getBoundingClientRect().bottom));
+    setOpen((v) => !v);
+  };
+
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/"));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-gradient-to-b from-[#1c1c1e] to-[#141416] backdrop-blur-md">
+    <>
+    <header ref={headerRef} className="sticky top-0 z-40 border-b border-line bg-gradient-to-b from-[#1c1c1e] to-[#141416] backdrop-blur-md">
       <Container className="flex h-16 items-center justify-between gap-4 sm:h-20">
         <Logo />
         <nav aria-label="Əsas menyu" className="hidden items-center gap-4 xl:flex 2xl:gap-6">
@@ -84,18 +93,20 @@ export function Header() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? t.nav.close : t.nav.menu}
-            onClick={() => setOpen((v) => !v)}
+            onClick={toggle}
           >
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </Container>
+    </header>
 
       {open && (
         <nav
           id="mobile-menu"
           aria-label="Mobil menyu"
-          className="fixed inset-x-0 top-16 bottom-0 z-30 overflow-y-auto border-t border-line bg-ink xl:hidden"
+          style={{ top: menuTop }}
+          className="fixed inset-x-0 bottom-0 z-30 overflow-y-auto border-t border-line bg-ink xl:hidden"
         >
           <Container className="flex flex-col py-6">
             {all.map((l) => (
@@ -117,6 +128,6 @@ export function Header() {
           </Container>
         </nav>
       )}
-    </header>
+    </>
   );
 }
