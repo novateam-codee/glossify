@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"], display: "swap" });
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
+// Geometric display font, close to the Stitch design.
+const outfit = Outfit({
+  variable: "--font-outfit",
   subsets: ["latin", "latin-ext"],
   display: "swap",
 });
@@ -21,7 +22,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="az" className={`${inter.variable} ${playfair.variable}`}>
+    <html lang="az" className={`${inter.variable} ${outfit.variable}`}>
       <body className="flex min-h-dvh flex-col">{children}</body>
     </html>
   );

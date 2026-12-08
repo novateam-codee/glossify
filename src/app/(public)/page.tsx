@@ -36,17 +36,19 @@ export default async function HomePage() {
               "radial-gradient(ellipse at 75% 20%, rgba(200,169,81,0.18), transparent 55%), radial-gradient(ellipse at 10% 90%, rgba(255,255,255,0.05), transparent 50%)",
           }}
         />
-        <Container className="relative grid items-center gap-12 py-20 sm:py-28 lg:grid-cols-[1.2fr_0.8fr]">
+        <Container className="relative grid min-h-[70vh] items-center gap-12 py-20 sm:py-28 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="animate-fade-up">
-            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.3em] text-gold">{h.heroEyebrow}</p>
+            <p className="mb-6 inline-flex items-center gap-2 rounded-md border border-line bg-charcoal/80 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.25em] text-gold">
+              <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden /> {h.heroEyebrow}
+            </p>
             <h1 className="font-display text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">{h.heroTitle}</h1>
             <p className="mt-6 max-w-xl text-lg text-muted">{h.heroText}</p>
             <div className="mt-9 flex flex-wrap gap-4">
-              <LinkButton href="/services" size="lg">
+              <LinkButton href="/services" size="lg" className="rounded-md">
                 {h.ctaServices} <ArrowRight size={18} aria-hidden />
               </LinkButton>
-              <LinkButton href="/branches" variant="outline" size="lg">
-                {h.ctaBranches}
+              <LinkButton href="/configurator" variant="outline" size="lg" className="rounded-md border-line bg-charcoal">
+                Avtomobilini fərdiləşdir
               </LinkButton>
             </div>
           </div>

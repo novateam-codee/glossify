@@ -6,7 +6,7 @@ type Variant = "primary" | "outline" | "ghost";
 type Size = "md" | "lg" | "sm";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-wide transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none";
+  "inline-flex items-center justify-center gap-2 rounded-md font-medium tracking-wide transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none";
 
 const variants: Record<Variant, string> = {
   primary: "bg-gold text-ink hover:bg-gold-hover active:scale-[0.98]",
