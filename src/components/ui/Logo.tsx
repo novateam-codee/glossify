@@ -11,7 +11,7 @@ export function Logo({ className }: { className?: string }) {
       >
         G
       </span>
-      <span className="font-display text-xl tracking-[0.28em] text-fg">GLOSSIFY</span>
+      <span className="font-display text-base font-medium tracking-[0.3em] text-fg">GLOSSIFY</span>
     </Link>
   );
 }

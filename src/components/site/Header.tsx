@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Menu, User, X } from "lucide-react";
+import { Menu, User, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -11,29 +11,30 @@ import { siteConfig } from "@/config/site";
 import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-/** Always visible on desktop. */
+/** Desktop navigation, same set and order as the Stitch header. */
 const main = [
+  { href: "/", label: "Ana səhifə" },
   { href: "/services", label: t.nav.services },
   { href: "/configurator", label: t.nav.configurator },
   { href: "/queue", label: t.nav.queue },
   { href: "/branches", label: t.nav.branches },
   { href: "/gallery", label: t.nav.gallery },
   { href: "/reviews", label: t.nav.reviews },
+  { href: "/about", label: t.nav.about },
   { href: "/contact", label: t.nav.contact },
 ];
-/** Under «Daha çox» on desktop. */
-const more = [
-  { href: "/about", label: t.nav.about },
+/** Extra pages, listed in the mobile menu (and in the footer on desktop). */
+const extra = [
   { href: "/credit", label: "Hissə-hissə ödəniş" },
   { href: "/faq", label: t.nav.faq },
   { href: "/booking/manage", label: "Rezervasiyam" },
+  { href: "/account", label: t.nav.account },
 ];
-const all = [...main, ...more, { href: "/account", label: t.nav.account }];
+const all = [...main, ...extra];
 
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -42,62 +43,44 @@ export function Header() {
     };
   }, [open]);
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
-  const link = (active: boolean) =>
-    cn("whitespace-nowrap text-sm transition-colors hover:text-gold", active ? "text-gold" : "text-fg/85");
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/"));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-ink/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-line bg-gradient-to-b from-[#1c1c1e] to-[#141416] backdrop-blur-md">
       <Container className="flex h-16 items-center justify-between gap-4 sm:h-20">
         <Logo />
-        <nav aria-label="Əsas menyu" className="hidden items-center gap-5 xl:flex">
-          {main.map((l) => (
-            <Link key={l.href} href={l.href} aria-current={isActive(l.href) ? "page" : undefined} className={link(isActive(l.href))}>
-              {l.label}
-            </Link>
-          ))}
-          <div className="relative" onMouseLeave={() => setMoreOpen(false)}>
-            <button
-              type="button"
-              aria-expanded={moreOpen}
-              onClick={() => setMoreOpen((v) => !v)}
-              onMouseEnter={() => setMoreOpen(true)}
-              className={cn(link(more.some((m) => isActive(m.href))), "inline-flex items-center gap-1")}
-            >
-              Daha çox <ChevronDown size={14} aria-hidden />
-            </button>
-            {moreOpen && (
-              <div className="absolute right-0 top-full w-56 pt-2">
-                <div className="rounded-xl border border-line bg-charcoal p-2 shadow-xl">
-                  {more.map((l) => (
-                    <Link
-                      key={l.href}
-                      href={l.href}
-                      onClick={() => setMoreOpen(false)}
-                      className="block rounded-lg px-3 py-2 text-sm text-fg/90 hover:bg-graphite hover:text-gold"
-                    >
-                      {l.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
+        <nav aria-label="Əsas menyu" className="hidden items-center gap-4 xl:flex 2xl:gap-6">
+          {main.map((l) => {
+            const active = isActive(l.href);
+            return (
+              <Link
+                key={l.href}
+                href={l.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "whitespace-nowrap border-b-2 py-1.5 text-[13px] font-medium transition-colors hover:text-gold 2xl:text-sm",
+                  active ? "border-gold text-gold" : "border-transparent text-fg/90",
+                )}
+              >
+                {l.label}
+              </Link>
+            );
+          })}
         </nav>
         <div className="flex items-center gap-3">
           <Link
             href="/account"
             aria-label={t.nav.account}
-            className="hidden h-10 w-10 items-center justify-center rounded-lg border border-line text-fg/85 hover:border-gold hover:text-gold xl:inline-flex"
+            className="hidden h-10 w-10 items-center justify-center rounded-md border border-line bg-ink/60 text-fg/85 hover:border-gold hover:text-gold xl:inline-flex"
           >
-            <User size={18} aria-hidden />
+            <User size={17} aria-hidden />
           </Link>
-          <LinkButton href="/booking" size="sm" className="hidden sm:inline-flex">
+          <LinkButton href="/booking" size="sm" className="hidden h-10 sm:inline-flex">
             Rezervasiya et
           </LinkButton>
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line xl:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-line xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? t.nav.close : t.nav.menu}
