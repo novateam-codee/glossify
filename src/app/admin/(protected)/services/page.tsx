@@ -28,9 +28,15 @@ export default async function ServicesAdmin() {
           <section key={s.id} className="rounded-xl border border-line bg-charcoal p-4">
             <div className="mb-3 flex items-center justify-between gap-3">
               <h2 className="text-fg">
-                {s.name} <span className="text-xs text-muted">({s.kind === "car_wash" ? "Yuma" : "Detailing"})</span>{" "}
-                <Link href={`/admin/services/${s.id}`} className="text-xs text-gold hover:underline">Redaktə</Link>
+                {s.name} <span className="text-xs text-muted">({s.kind === "car_wash" ? "Yuma" : "Detailing"})</span>
               </h2>
+              <div className="flex items-center gap-2">
+              <Link
+                href={`/admin/services/${s.id}`}
+                className="rounded-md border border-gold/60 px-3 py-1 text-xs text-gold hover:bg-gold hover:text-ink"
+              >
+                Redaktə / şəkil yüklə
+              </Link>
               <form action={toggleService}>
                 <input type="hidden" name="id" value={s.id} />
                 <input type="hidden" name="active" value={String(!s.is_active)} />
@@ -38,6 +44,7 @@ export default async function ServicesAdmin() {
                   {s.is_active ? "Aktiv" : "Deaktiv"}
                 </button>
               </form>
+              </div>
             </div>
             <div className="grid gap-3 md:grid-cols-3">
               {CATS.map((c) => {
