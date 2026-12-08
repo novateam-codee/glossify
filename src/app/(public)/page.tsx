@@ -32,12 +32,12 @@ export default async function HomePage() {
   const real = gallery.items.find((g) => g.beforeUrl && g.afterUrl);
   const baImages = real
     ? [
-        { src: real.beforeUrl as string, label: `Əvvəl — ${real.title}` },
-        { src: real.afterUrl as string, label: `Sonra — ${real.title}` },
+        { src: real.beforeUrl as string, label: "Əvvəl" },
+        { src: real.afterUrl as string, label: "Sonra" },
       ]
     : [
-        { src: "/stitch/before.jpg", label: "Əvvəl — yuma postu" },
-        { src: "/stitch/after.jpg", label: "Sonra — keramik parıltı" },
+        { src: "/stitch/before.jpg", label: "Əvvəl" },
+        { src: "/stitch/after.jpg", label: "Sonra" },
       ];
   const previewModel = vehicleModels.find((m) => m.id === "bmw-3") ?? vehicleModels[0];
   const h = t.home;
@@ -270,6 +270,7 @@ export default async function HomePage() {
           <SectionHeading
             eyebrow="Dəyişiklik nəticələri"
             title="Əvvəl və sonra qalereyası"
+            text="Yuyulmazdan əvvəlki vəziyyətlə yekun nəticəni müqayisə edin."
             action={
               <LinkButton href="/gallery" variant="outline" size="sm">
                 Qalereyaya bax <ArrowRight size={15} aria-hidden />
@@ -288,7 +289,7 @@ export default async function HomePage() {
               ))}
             </div>
             <figcaption className="mt-4 text-center text-sm text-muted">
-              {real ? "Glossify-da həyata keçirilmiş real nəticələr." : "Nümunə şəkillər. Real nəticələr idarəetmə panelindən yüklənəcək."}
+              {real ? real.title : "Nümunə şəkillər. Real nəticələr idarəetmə panelindən yüklənəcək."}
             </figcaption>
           </figure>
         </Container>
