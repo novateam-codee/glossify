@@ -31,6 +31,7 @@ async function Guard({ children }: { children: React.ReactNode }) {
   const isSuper = staff.role === "super_admin";
   const nav = [
     { href: "/admin", label: "İcmal" },
+    { href: "/admin/site", label: "Ana səhifə və əlaqə", superOnly: true },
     { href: "/admin/services", label: "Xidmətlər və qiymətlər", superOnly: true },
     { href: "/admin/branches", label: "Filiallar" },
     { href: "/admin/queue", label: "Canlı növbə" },

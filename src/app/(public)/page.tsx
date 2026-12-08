@@ -8,6 +8,7 @@ import { LinkButton } from "@/components/ui/Button";
 import { Container, Section, SectionHeading } from "@/components/ui/layout";
 import { HomePreview } from "@/components/configurator/HomePreview";
 import { getBranches, getCategories, getFaqs, getGallery, getModifications, getReviews, getServices, getVehicleModels } from "@/lib/data/catalog";
+import { getSiteSettings } from "@/lib/data/settings";
 import { t } from "@/lib/i18n";
 
 const whyIcons = [Eye, Timer, ShieldCheck, Clock];
@@ -18,7 +19,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 }
 
 export default async function HomePage() {
-  const [popular, branches, reviews, faqs, catalog, vehicleModels, washCats, detailCats, gallery] = await Promise.all([
+  const [popular, branches, reviews, faqs, catalog, vehicleModels, washCats, detailCats, gallery, site] = await Promise.all([
     getServices({ popularOnly: true }),
     getBranches(),
     getReviews(3),
@@ -28,6 +29,7 @@ export default async function HomePage() {
     getCategories("car_wash"),
     getCategories("detailing"),
     getGallery(),
+    getSiteSettings(),
   ]);
   const real = gallery.items.find((g) => !g.isDemo && g.beforeUrl && g.afterUrl);
   const baImages = real
@@ -64,7 +66,7 @@ export default async function HomePage() {
             className="absolute inset-y-0 right-0 w-full lg:w-[70%] lg:[mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.25)_18%,rgba(0,0,0,0.7)_38%,#000_62%)] lg:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.25)_18%,rgba(0,0,0,0.7)_38%,#000_62%)]"
           >
             <Image
-              src="/stitch/hero.jpg"
+              src={site.hero_image_url}
               alt=""
               fill
               priority
@@ -79,16 +81,16 @@ export default async function HomePage() {
         <Container className="relative flex min-h-[calc(100vh-5rem)] flex-col justify-center py-24">
           <div className="animate-fade-up max-w-2xl">
             <p className="mb-6 inline-flex items-center gap-2 rounded-md border border-line bg-charcoal/80 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.25em] text-gold">
-              <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden /> {h.heroEyebrow}
+              <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden /> {site.hero_eyebrow}
             </p>
-            <h1 className="font-display text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">{h.heroTitle}</h1>
-            <p className="mt-6 max-w-xl text-lg text-muted">{h.heroText}</p>
+            <h1 className="font-display text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">{site.hero_title}</h1>
+            <p className="mt-6 max-w-xl text-lg text-muted">{site.hero_text}</p>
             <div className="mt-9 flex flex-wrap gap-4">
               <LinkButton href="/services" size="lg">
-                {h.ctaServices} <ArrowRight size={18} aria-hidden />
+                {site.hero_cta_primary} <ArrowRight size={18} aria-hidden />
               </LinkButton>
               <LinkButton href="/configurator" variant="outline" size="lg" className="border-line bg-charcoal">
-                Avtomobilini fərdiləşdir
+                {site.hero_cta_secondary}
               </LinkButton>
             </div>
           </div>

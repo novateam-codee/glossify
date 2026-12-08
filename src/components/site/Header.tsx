@@ -7,7 +7,6 @@ import { useEffect, useRef, useState } from "react";
 import { LinkButton } from "@/components/ui/Button";
 import { Container } from "@/components/ui/layout";
 import { Logo } from "@/components/ui/Logo";
-import { siteConfig } from "@/config/site";
 import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -32,7 +31,7 @@ const extra = [
 ];
 const all = [...main, ...extra];
 
-export function Header() {
+export function Header({ phone, phoneHref }: { phone: string; phoneHref: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [menuTop, setMenuTop] = useState(64);
@@ -122,8 +121,8 @@ export function Header() {
             <LinkButton href="/booking" size="lg" className="mt-6" onClick={() => setOpen(false)}>
               Rezervasiya et
             </LinkButton>
-            <a href={siteConfig.contact.phoneHref} className="mt-4 text-center text-gold">
-              {siteConfig.contact.phone}
+            <a href={phoneHref} className="mt-4 text-center text-gold">
+              {phone}
             </a>
           </Container>
         </nav>

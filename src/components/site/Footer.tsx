@@ -1,6 +1,7 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
+import { getSiteSettings, telHref, waHref } from "@/lib/data/settings";
 import { t } from "@/lib/i18n";
 import { Logo } from "@/components/ui/Logo";
 import { Container } from "@/components/ui/layout";
@@ -27,13 +28,13 @@ const services = [
 const linkClass = "text-fg/85 hover:text-gold";
 const heading = "mb-4 text-sm font-semibold text-fg";
 
-export function Footer() {
-  const { contact } = siteConfig;
+export async function Footer() {
+  const s = await getSiteSettings();
   const socials = [
-    { label: "Instagram", href: contact.instagram },
-    { label: "Facebook", href: contact.facebook },
-    { label: "TikTok", href: contact.tiktok },
-    { label: "WhatsApp", href: contact.whatsapp },
+    { label: "Instagram", href: s.instagram },
+    { label: "Facebook", href: s.facebook },
+    { label: "TikTok", href: s.tiktok },
+    { label: "WhatsApp", href: waHref(s) },
   ].filter((s): s is { label: string; href: string } => Boolean(s.href));
 
   return (
@@ -41,8 +42,8 @@ export function Footer() {
       <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Logo />
-          <p className="mt-5 max-w-xs text-sm text-muted">{t.footer.about}</p>
-          <p className="mt-3 text-sm text-gold">{t.common.open24}</p>
+          <p className="mt-5 max-w-xs text-sm text-muted">{s.footer_about}</p>
+          <p className="mt-3 text-sm text-gold">{s.work_hours}</p>
         </div>
         <div>
           <h3 className={heading}>Naviqasiya</h3>
@@ -73,19 +74,19 @@ export function Footer() {
           <ul className="space-y-3 text-sm text-fg/85">
             <li className="flex items-center gap-2">
               <Phone size={16} className="shrink-0 text-gold" aria-hidden />
-              <a href={contact.phoneHref} className="hover:text-gold">
-                {contact.phone}
+              <a href={telHref(s.phone)} className="hover:text-gold">
+                {s.phone}
               </a>
             </li>
             <li className="flex items-center gap-2">
               <Mail size={16} className="shrink-0 text-gold" aria-hidden />
-              <a href={`mailto:${contact.email}`} className="hover:text-gold">
-                {contact.email}
+              <a href={`mailto:${s.email}`} className="hover:text-gold">
+                {s.email}
               </a>
             </li>
             <li className="flex items-center gap-2">
               <MapPin size={16} className="shrink-0 text-gold" aria-hidden />
-              {siteConfig.city}, {siteConfig.country}
+              {s.address}
             </li>
           </ul>
           {socials.length > 0 && (
@@ -106,7 +107,7 @@ export function Footer() {
           <span>
             © {siteConfig.copyrightYear} {siteConfig.name}. {t.footer.rights}
           </span>
-          {siteConfig.isDemoData && <span className="text-gold/80">{t.footer.demoBanner}</span>}
+          {s.banner_enabled === "true" && s.banner_text && <span className="text-gold/80">{s.banner_text}</span>}
         </Container>
       </div>
     </footer>
