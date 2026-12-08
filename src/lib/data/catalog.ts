@@ -5,6 +5,7 @@
  */
 import { cacheLife, cacheTag } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
+import serviceImages from "@/config/service-images.json";
 import type { ModGroup, ModOption } from "@/lib/domain/configurator";
 import type { VehicleBrand, VehicleModel } from "@/data/mock/vehicles";
 import type {
@@ -75,7 +76,8 @@ async function loadServices(): Promise<Service[]> {
       name: x.name,
       description: x.description,
       features: x.features ?? [],
-      imageUrl: x.image_url,
+      // Uploaded (admin panel) image wins; otherwise a file from public/services (see scripts/sync-service-images.mjs).
+      imageUrl: x.image_url ?? (serviceImages as Record<string, string>)[x.slug] ?? null,
       isActive: x.is_active,
       isPopular: x.is_popular,
       vehicleCategories: mine.map((p) => p.vehicle_category as VehicleCategory),
