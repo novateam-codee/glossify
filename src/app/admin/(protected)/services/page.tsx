@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { updatePricing, toggleService } from "../actions";
+import { ImageUploader } from "./ImageUploader";
 
 const CATS = ["sedan", "crossover", "suv"] as const;
 const LABEL = { sedan: "Sedan", crossover: "Krossover", suv: "SUV" } as const;
@@ -12,7 +13,7 @@ export default async function ServicesAdmin() {
   const { data: me } = await supabase.from("staff").select("role").maybeSingle();
   if (me?.role !== "super_admin") redirect("/admin");
   const [{ data: services }, { data: pricing }] = await Promise.all([
-    supabase.from("services").select("id, name, kind, is_active").order("sort_order"),
+    supabase.from("services").select("id, name, kind, is_active, image_url").order("sort_order"),
     supabase.from("service_pricing").select("service_id, vehicle_category, price, duration_min"),
   ]);
   if (!services) redirect("/admin");
@@ -45,6 +46,9 @@ export default async function ServicesAdmin() {
                 </button>
               </form>
               </div>
+            </div>
+            <div className="mb-4 rounded-lg border border-line bg-ink p-3">
+              <ImageUploader serviceId={s.id} imageUrl={s.image_url} />
             </div>
             <div className="grid gap-3 md:grid-cols-3">
               {CATS.map((c) => {

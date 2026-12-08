@@ -9,6 +9,29 @@ const IMG_TYPES: Record<string, string> = { "image/jpeg": "jpg", "image/png": "p
 
 export interface SaveResult {
   error?: string;
+  ok?: boolean;
+}
+
+/** Uploads or replaces only the image of one service (used by the quick uploader on the list). */
+export async function uploadServiceImage(_prev: SaveResult, formData: FormData): Promise<SaveResult> {
+  const supabase = await createClient();
+  const { data: me } = await supabase.from("staff").select("role").maybeSingle();
+  if (me?.role !== "super_admin") return { error: "Bu əməliyyat üçün icazəniz yoxdur." };
+  const id = String(formData.get("id") ?? "");
+  const file = formData.get("image");
+  if (!id || !(file instanceof File) || file.size === 0) return { error: "Şəkil seçin." };
+  const ext = IMG_TYPES[file.type];
+  if (!ext) return { error: "Şəkil JPG, PNG və ya WebP olmalıdır." };
+  if (file.size > 3 * 1024 * 1024) return { error: "Şəkil 3 MB-dan böyük ola bilməz." };
+  const path = `${id}/${Date.now()}.${ext}`;
+  const up = await supabase.storage.from("service-images").upload(path, file, { contentType: file.type, upsert: false });
+  if (up.error) return { error: `Şəkil yüklənmədi: ${up.error.message}` };
+  const url = supabase.storage.from("service-images").getPublicUrl(path).data.publicUrl;
+  const { error } = await supabase.from("services").update({ image_url: url }).eq("id", id);
+  if (error) return { error: "Şəkil yadda saxlanmadı." };
+  updateTag("catalog");
+  revalidatePath("/admin/services");
+  return { ok: true };
 }
 
 /** Creates or updates a service with its per-vehicle-category prices/durations and optional image. RLS allows only super_admin; the audit trigger records changes. */
