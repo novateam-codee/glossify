@@ -209,7 +209,9 @@ export async function getGallery(): Promise<{ items: GalleryItem[]; categories: 
   const s = db();
   const [items, cats] = await Promise.all([s.from("gallery_items").select("*").order("id"), s.from("gallery_categories").select("*")]);
   return {
-    items: must(items, "gallery").map((g) => ({
+    items: must(items, "gallery")
+      .sort((a, b) => Number(a.is_demo) - Number(b.is_demo) || b.id.localeCompare(a.id))
+      .map((g) => ({
       id: g.id,
       title: g.title,
       category: g.category,

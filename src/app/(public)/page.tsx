@@ -7,7 +7,7 @@ import { FaqList } from "@/components/site/FaqList";
 import { LinkButton } from "@/components/ui/Button";
 import { Container, Section, SectionHeading } from "@/components/ui/layout";
 import { HomePreview } from "@/components/configurator/HomePreview";
-import { getBranches, getCategories, getFaqs, getModifications, getReviews, getServices, getVehicleModels } from "@/lib/data/catalog";
+import { getBranches, getCategories, getFaqs, getGallery, getModifications, getReviews, getServices, getVehicleModels } from "@/lib/data/catalog";
 import { t } from "@/lib/i18n";
 
 const whyIcons = [Eye, Timer, ShieldCheck, Clock];
@@ -18,7 +18,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 }
 
 export default async function HomePage() {
-  const [popular, branches, reviews, faqs, catalog, vehicleModels, washCats, detailCats] = await Promise.all([
+  const [popular, branches, reviews, faqs, catalog, vehicleModels, washCats, detailCats, gallery] = await Promise.all([
     getServices({ popularOnly: true }),
     getBranches(),
     getReviews(3),
@@ -27,7 +27,18 @@ export default async function HomePage() {
     getVehicleModels(),
     getCategories("car_wash"),
     getCategories("detailing"),
+    getGallery(),
   ]);
+  const real = gallery.items.find((g) => g.beforeUrl && g.afterUrl);
+  const baImages = real
+    ? [
+        { src: real.beforeUrl as string, label: `Əvvəl — ${real.title}` },
+        { src: real.afterUrl as string, label: `Sonra — ${real.title}` },
+      ]
+    : [
+        { src: "/stitch/before.jpg", label: "Əvvəl — yuma postu" },
+        { src: "/stitch/after.jpg", label: "Sonra — keramik parıltı" },
+      ];
   const previewModel = vehicleModels.find((m) => m.id === "bmw-3") ?? vehicleModels[0];
   const h = t.home;
 
@@ -267,10 +278,7 @@ export default async function HomePage() {
           />
           <figure className="rounded-[var(--radius-card)] border border-line bg-charcoal p-4 sm:p-6">
             <div className="grid overflow-hidden rounded-lg sm:grid-cols-2">
-              {[
-                { src: "/stitch/before.jpg", label: "Əvvəl — yuma postu" },
-                { src: "/stitch/after.jpg", label: "Sonra — keramik parıltı" },
-              ].map((x) => (
+              {baImages.map((x) => (
                 <div key={x.src} className="relative aspect-[5/4]">
                   <Image src={x.src} alt={x.label} fill className="object-cover" sizes="(min-width:640px) 50vw, 100vw" />
                   <span className="absolute left-3 top-3 rounded bg-ink/80 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider">
@@ -280,7 +288,7 @@ export default async function HomePage() {
               ))}
             </div>
             <figcaption className="mt-4 text-center text-sm text-muted">
-              Yuyulmazdan əvvəlki vəziyyətlə yekun keramik parıltını müqayisə edin. Real şəkillər sonradan yüklənəcək.
+              {real ? "Glossify-da həyata keçirilmiş real nəticələr." : "Nümunə şəkillər. Real nəticələr idarəetmə panelindən yüklənəcək."}
             </figcaption>
           </figure>
         </Container>

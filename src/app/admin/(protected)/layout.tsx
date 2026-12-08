@@ -35,6 +35,7 @@ async function Guard({ children }: { children: React.ReactNode }) {
     { href: "/admin/branches", label: "Filiallar" },
     { href: "/admin/queue", label: "Canlı növbə" },
     { href: "/admin/bookings", label: "Rezervasiyalar" },
+    { href: "/admin/gallery", label: "Qalereya (əvvəl/sonra)", superOnly: true },
     { href: "/admin/modifications", label: "3D modifikasiyalar", superOnly: true },
     { href: "/admin/inbox", label: "Müraciət və rəylər", superOnly: true },
     { href: "/admin/audit", label: "Audit jurnalı", superOnly: true },
