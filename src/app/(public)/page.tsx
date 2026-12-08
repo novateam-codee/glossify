@@ -60,7 +60,9 @@ export default async function HomePage() {
             style={{ background: "linear-gradient(90deg, transparent, rgba(200,169,81,0.7) 35%, rgba(255,235,180,0.9) 50%, transparent)", boxShadow: "0 0 28px 6px rgba(200,169,81,0.25)" }}
           />
           {/* Hero car photo, right side */}
-          <div className="absolute inset-y-0 right-0 w-full lg:w-[64%]">
+          <div
+            className="absolute inset-y-0 right-0 w-full lg:w-[70%] lg:[mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.25)_18%,rgba(0,0,0,0.7)_38%,#000_62%)] lg:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.25)_18%,rgba(0,0,0,0.7)_38%,#000_62%)]"
+          >
             <Image
               src="/stitch/hero.jpg"
               alt=""
@@ -70,7 +72,6 @@ export default async function HomePage() {
               className="object-cover object-[72%_center]"
             />
             <div className="absolute inset-0 bg-ink/70 lg:bg-transparent" />
-            <div className="absolute inset-0 hidden bg-gradient-to-r from-ink via-ink/55 to-transparent lg:block" />
             <div className="absolute inset-0 bg-gradient-to-b from-ink/60 via-transparent to-transparent" />
           </div>
           <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" />
