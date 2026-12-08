@@ -35,6 +35,30 @@ export function ServiceForm({ subs, initial }: { subs: SubOption[]; initial?: Se
   return (
     <form action={action} className="max-w-3xl space-y-5">
       {initial && <input type="hidden" name="id" value={initial.id} />}
+
+      <section className="rounded-xl border border-gold/50 bg-charcoal p-4">
+        <h2 className="mb-3 text-base text-fg">Xidmət şəkli</h2>
+        <div className="flex flex-wrap items-center gap-4">
+          {initial?.imageUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={initial.imageUrl} alt="" className="h-24 w-40 rounded-lg border border-line object-cover" />
+          ) : (
+            <div className="flex h-24 w-40 items-center justify-center rounded-lg border border-dashed border-line text-xs text-muted">
+              Şəkil yoxdur
+            </div>
+          )}
+          <div className="text-sm">
+            <input
+              name="image"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              className="block text-sm text-fg file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-gold file:px-4 file:py-2 file:text-sm file:font-medium file:text-ink"
+            />
+            <p className="mt-2 text-xs text-muted">JPG, PNG və ya WebP, ən çox 3 MB. Seçdikdən sonra aşağıda «Yadda saxla» düyməsinə basın.</p>
+          </div>
+        </div>
+      </section>
+
       <div className="grid gap-4 md:grid-cols-2">
         <label className="text-sm">
           <span className="mb-1 block text-muted">Ad</span>
@@ -81,12 +105,6 @@ export function ServiceForm({ subs, initial }: { subs: SubOption[]; initial?: Se
           ))}
         </div>
       </fieldset>
-
-      <div className="text-sm">
-        <span className="mb-1 block text-muted">Şəkil (JPG/PNG/WebP, ≤ 3 MB)</span>
-        {initial?.imageUrl && <p className="mb-2 break-all text-xs text-muted">Cari: {initial.imageUrl}</p>}
-        <input name="image" type="file" accept="image/jpeg,image/png,image/webp" className="text-sm text-fg" />
-      </div>
 
       <div className="flex gap-6 text-sm text-fg">
         <label className="flex items-center gap-2"><input type="checkbox" name="is_active" defaultChecked={initial?.isActive ?? true} /> Aktiv</label>
