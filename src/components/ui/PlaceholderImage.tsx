@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { ServiceArt, type Motif } from "@/components/ui/ServiceArt";
 
 /**
  * Renders the real image when available, otherwise an on-brand placeholder.
@@ -10,11 +11,14 @@ export function PlaceholderImage({
   alt,
   label,
   className,
+  motif,
 }: {
   src: string | null;
   alt: string;
   label?: string;
   className?: string;
+  /** When set (services), a stylised illustration is drawn instead of the plain "G" monogram. */
+  motif?: Motif;
 }) {
   if (src) {
     return (
@@ -40,9 +44,13 @@ export function PlaceholderImage({
             "radial-gradient(circle at 20% 15%, rgba(200,169,81,0.28), transparent 45%), linear-gradient(115deg, transparent 40%, rgba(255,255,255,0.05) 50%, transparent 60%)",
         }}
       />
-      <span aria-hidden className="relative font-display text-5xl text-gold/50">
-        G
-      </span>
+      {motif ? (
+        <ServiceArt motif={motif} />
+      ) : (
+        <span aria-hidden className="relative font-display text-5xl text-gold/50">
+          G
+        </span>
+      )}
       {label && (
         <span className="absolute bottom-3 left-3 rounded bg-ink/70 px-2 py-1 text-[11px] uppercase tracking-wider text-muted">
           {label}

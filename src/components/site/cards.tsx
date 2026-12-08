@@ -5,6 +5,7 @@ import { formatDuration, formatPrice, getMinDuration, getMinPrice } from "@/lib/
 import type { Branch, Review, Service } from "@/types";
 import { DemoBadge, Rating } from "@/components/ui/badges";
 import { PlaceholderImage } from "@/components/ui/PlaceholderImage";
+import { motifFor } from "@/components/ui/ServiceArt";
 
 export function ServiceCard({ service }: { service: Service }) {
   const price = getMinPrice(service);
@@ -18,6 +19,7 @@ export function ServiceCard({ service }: { service: Service }) {
         src={service.imageUrl}
         alt={service.name}
         label={service.kind === "detailing" ? t.common.detailing : t.common.carWash}
+        motif={motifFor(service.subcategoryId)}
         className="aspect-[16/10]"
       />
       <div className="flex flex-1 flex-col p-5">

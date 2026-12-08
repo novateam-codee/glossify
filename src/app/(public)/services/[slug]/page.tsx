@@ -5,6 +5,7 @@ import { DemoBadge } from "@/components/ui/badges";
 import { LinkButton } from "@/components/ui/Button";
 import { Container, PageHeader } from "@/components/ui/layout";
 import { PlaceholderImage } from "@/components/ui/PlaceholderImage";
+import { motifFor } from "@/components/ui/ServiceArt";
 import { getCategories, getServiceBySlug, getServices } from "@/lib/data/catalog";
 import { t } from "@/lib/i18n";
 import { formatDuration, formatPrice } from "@/lib/pricing";
@@ -41,7 +42,7 @@ export default async function ServiceDetailPage({ params }: Props) {
       />
       <Container className="grid gap-10 py-14 sm:py-20 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="space-y-8">
-          <PlaceholderImage src={service.imageUrl} alt={service.name} label={service.name} className="aspect-[16/10] rounded-[var(--radius-card)] border border-line" />
+          <PlaceholderImage src={service.imageUrl} alt={service.name} label={service.name} motif={motifFor(service.subcategoryId)}className="aspect-[16/10] rounded-[var(--radius-card)] border border-line" />
           <div>
             <h2 className="font-display text-2xl">Nələri əhatə edir</h2>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
