@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+/*
+ * Glossify design tokens (placeholder system — will be aligned with the Google Stitch
+ * designs when they are provided). All colours/fonts are referenced via these tokens,
+ * so restyling the whole site happens here.
+ */
+@theme {
+  --color-ink: #0a0a0b;
+  --color-charcoal: #131315;
+  --color-graphite: #1d1e21;
+  --color-line: #2c2d32;
+  --color-gold: #c8a951;
+  --color-gold-hover: #d9bc68;
+  --color-gold-deep: #8f7632;
+  --color-fg: #f5f3ee;
+  --color-muted: #a8a8ae;
+  --color-ok: #4ade80;
+  --color-warn: #f5a524;
+  --color-bad: #f87171;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), ui-serif, Georgia, serif;
+
+  --radius-card: 14px;
+}
+
+html {
+  background: var(--color-ink);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Leaflet dark-theme adaptation */
+.glossify-map .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.6);
+}
+.glossify-map .leaflet-container {
+  background: var(--color-charcoal);
+  font-family: var(--font-sans);
+}
+.glossify-map .leaflet-control-attribution {
+  background: rgba(10, 10, 11, 0.75);
+  color: var(--color-muted);
+}
+.glossify-map .leaflet-control-attribution a {
+  color: var(--color-gold);
+}
+.glossify-map .leaflet-popup-content-wrapper,
+.glossify-map .leaflet-popup-tip {
+  background: var(--color-graphite);
+  color: var(--color-fg);
+}

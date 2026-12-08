@@ -1,0 +1,12 @@
+﻿{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "glossify-dev",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile","-Command","$env:Path=\"$env:LOCALAPPDATA\\Programs\\nodejs;$env:Path\"; npm.cmd run dev"],
+      "port": 3000
+    }
+  ]
+}
+
